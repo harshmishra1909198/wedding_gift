@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 337 100% 97%;
+  --foreground: 333 60% 27%;
+  --card: 336 100% 99%;
+  --card-foreground: 333 60% 27%;
+  --primary: 333 65% 44%;
+  --primary-foreground: 337 100% 97%;
+  --secondary: 335 81% 94%;
+  --secondary-foreground: 333 60% 30%;
+  --muted: 335 65% 95%;
+  --muted-foreground: 332 21% 40%;
+  --accent: 23 38% 62%;
+  --accent-foreground: 333 60% 27%;
+  --destructive: 0 72% 48%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 335 63% 86%;
+  --input: 335 55% 82%;
+  --ring: 333 65% 44%;
+  --font-serif: var(--font-poppins), sans-serif;
+  --font-sans: var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  background-color: #FFF2F7;
+  color: #701C42;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Minimal Indian Jaali / Paisley subtle backdrop */
+.indian-pattern-bg {
+  background-color: #FFF2F7;
+  background-image: radial-gradient(ellipse at 0% 0%, rgba(212, 62, 126, 0.12), transparent 55%),
+    radial-gradient(ellipse at 100% 20%, rgba(247, 187, 211, 0.28), transparent 50%),
+    radial-gradient(rgba(184, 39, 103, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+}
+
+.gold-hairline {
+  border-color: rgba(217, 171, 145, 0.45);
+}
+
+.action-link { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .75rem; background: #B82767; color: #fffaf5; padding: .75rem 1.1rem; font-size: .875rem; font-weight: 600; }
+.action-link:hover { background: #9B2057; }
+:focus-visible { outline: 2px solid #B82767; outline-offset: 4px; }
+
+::selection { background: #F7BBD3; color: #701C42; }

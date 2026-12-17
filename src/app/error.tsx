@@ -1,0 +1,2 @@
+"use client";
+export default function ErrorPage({ reset }: { reset: () => void }) { return <div className="mx-auto max-w-xl px-5 py-20 text-center"><h1 className="font-serif text-3xl">Something needs a moment</h1><p className="my-5 text-sm text-muted-foreground">We couldn’t load this page. Please try again. If this continues, contact your event host.</p><button className="action-link" onClick={reset}>Try again</button></div>; }

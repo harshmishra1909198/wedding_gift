@@ -1,0 +1,26 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+import { segmentToEventType } from "@/lib/utils";
+import { canViewEvent } from "@/lib/event-access";
+import { expireStaleReservations } from "@/lib/reservations";
+import { getFeatureFlags } from "@/lib/feature-flags";
+import { cashfreeEnabled } from "@/lib/cashfree";
+export async function GET(_request: Request, { params }: { params: Promise<{ eventType: string; slug: string }> }) {
+  const { eventType: segment, slug } = await params;
+  const eventType = segmentToEventType(segment);
+  if (!eventType) return NextResponse.json({ error: "Event not found" }, { status: 404 });
+  try {
+    const found = await prisma.event.findUnique({ where: { eventType_slug: { eventType, slug } }, select: { id: true } });
+    if (!found) return NextResponse.json({ error: "Event not found" }, { status: 404 });
+    if (!await canViewEvent(found.id)) return NextResponse.json({ error: "Enter the access code shared by your host.", eventId: found.id, locked: true }, { status: 403 });
+    await expireStaleReservations(found.id);
+    const event = await prisma.event.findUniqueOrThrow({ where: { id: found.id }, select: {
+      id: true, title: true, eventType: true, slug: true, brideName: true, groomName: true, eventDate: true, eventTime: true, location: true, city: true, googleMapsUrl: true, coverImage: true, welcomeMessage: true,
+      upiId: true,
+      invitation: true,
+      wishlists: { where: { isDefault: true }, select: { items: { include: { category: true }, orderBy: { displayOrder: "asc" } } } },
+      guestWishes: { where: { isHiddenByCouple: false }, select: { id: true, authorName: true, message: true, isAnonymous: true, thankYouMessage: true }, orderBy: { createdAt: "desc" }, take: 50 }
+    } });
+    return NextResponse.json({ event: { ...event, upiId: undefined, upiEnabled: Boolean(event.upiId), cashfreeEnabled: cashfreeEnabled(), invitation: event.invitation?.isPublished ? event.invitation : null, guestWishes: event.guestWishes.map(w => ({ ...w, authorName: w.isAnonymous ? "A loving guest" : w.authorName })) }, groupGiftingEnabled: getFeatureFlags().groupGifting }, { headers: { "Cache-Control": "private, no-store" } });
+  } catch (error) { console.error("Public event error", error); return NextResponse.json({ error: "The event could not be loaded. Please try again shortly." }, { status: 503 }); }
+}
