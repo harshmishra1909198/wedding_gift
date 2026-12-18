@@ -10,28 +10,9 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ivory: {
-          50: "#FFFAFC",
-          100: "#FFF2F7",
-          200: "#FCE3EE",
-          300: "#F2C5D8"
-        },
-        burgundy: {
-          50: "#FFF0F6",
-          100: "#FCE0EC",
-          200: "#F7BBD3",
-          500: "#D43E7E",
-          600: "#B82767",
-          700: "#9B2057",
-          800: "#701C42"
-        },
-        gold: {
-          100: "#FFF0E8",
-          200: "#F4D5C4",
-          400: "#D9AB91",
-          500: "#C39478",
-          600: "#895D48"
-        },
+        ivory: { 50: "#FFFFFF", 100: "#FAF8F5", 200: "#F4F0E9", 300: "#E9E4DC" },
+        burgundy: { 50: "#F0F8F7", 100: "#E7F1F1", 200: "#C9E1DE", 500: "#267A78", 600: "#0F5C5C", 700: "#0B4646", 800: "#1A2424" },
+        gold: { 100: "#F6EFE2", 200: "#EBDBBC", 400: "#D9BD89", 500: "#C9A96E", 600: "#96733D" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -67,8 +48,8 @@ const config: Config = {
         serif: ["var(--font-serif)", "Georgia", "serif"]
       },
       boxShadow: {
-        soft: "0 4px 20px -2px rgba(122, 28, 51, 0.06), 0 2px 8px -2px rgba(32, 20, 16, 0.04)",
-        card: "0 10px 30px -5px rgba(58, 24, 30, 0.07)"
+        soft: "0 4px 20px -2px rgba(15, 92, 92, 0.08), 0 2px 8px -2px rgba(32, 20, 16, 0.04)",
+        card: "0 10px 30px -5px rgba(26, 36, 36, 0.10)"
       }
     }
   },

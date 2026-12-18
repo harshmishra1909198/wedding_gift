@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Notice, inputClass } from "@/components/workspace-ui";
 import { PRODUCT_IMAGES, type PickerImage } from "@/lib/product-images";
 
-export function ImageUpload({ name, label = "Photo", defaultValue = "", searchField }: { name: string; label?: string; defaultValue?: string; searchField?: string }) {
+export function ImageUpload({ name, label = "Photo", defaultValue = "", searchField, onChange }: { name: string; label?: string; defaultValue?: string; searchField?: string; onChange?: (url: string) => void }) {
   const [url, setUrl] = useState(defaultValue);
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<PickerImage | null>(null);
@@ -75,7 +75,7 @@ export function ImageUpload({ name, label = "Photo", defaultValue = "", searchFi
       {url ? <img src={url} alt="Selected photo" className="h-20 w-24 rounded-xl object-contain" /> : <span className="rounded-xl bg-ivory-100 p-4 text-burgundy-500"><ImagePlus size={28} /></span>}
       <span><span className="block text-sm font-semibold">{url ? "Change image" : "Choose product image"}</span><span className="mt-1 block text-xs leading-5 text-muted-foreground">Browse library, search Google, or upload from your device</span></span>
     </button>
-    {url && <Button type="button" variant="ghost" size="sm" onClick={() => setUrl("")}><Trash2 size={14} />Remove image</Button>}
+    {url && <Button type="button" variant="ghost" size="sm" onClick={() => { setUrl(""); onChange?.(""); }}><Trash2 size={14} />Remove image</Button>}
     {open && createPortal(
       <dialog ref={dialog} aria-labelledby={titleId} onCancel={e => { e.preventDefault(); close(); }} onClick={e => { if (e.target === e.currentTarget) close(); }} className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-5xl max-h-[90dvh] overflow-hidden rounded-3xl border border-ivory-300 bg-white p-0 text-burgundy-800 shadow-2xl backdrop:bg-black/45 backdrop:backdrop-blur-sm">
         <div className="flex max-h-[90dvh] flex-col">
@@ -102,7 +102,7 @@ export function ImageUpload({ name, label = "Photo", defaultValue = "", searchFi
               <div className="border-t border-ivory-300 pt-4"><h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Selected image</h3>{selected ? <><img key={selected.url} src={selected.url} alt={selected.title} referrerPolicy="no-referrer" className="aspect-square w-full rounded-xl border border-ivory-300 bg-white object-contain" onError={() => { setSelected(null); setError("This image could not be loaded. Choose another image or upload a file."); }} /><p className="mt-2 break-words text-xs">{selected.title}</p></> : <div className="flex aspect-[4/3] items-center justify-center rounded-xl border border-dashed border-ivory-300 text-xs text-muted-foreground">No image selected</div>}</div>
             </aside>
           </div>
-          <footer className="flex shrink-0 items-center justify-end gap-3 border-t border-ivory-200 bg-white px-5 py-4"><Button type="button" variant="outline" disabled={uploading} onClick={close}>Cancel</Button><Button type="button" disabled={!selected || uploading} onClick={() => { if (selected) { setUrl(selected.url); setOpen(false); } }}><Check size={16} />Use this image</Button></footer>
+          <footer className="flex shrink-0 items-center justify-end gap-3 border-t border-ivory-200 bg-white px-5 py-4"><Button type="button" variant="outline" disabled={uploading} onClick={close}>Cancel</Button><Button type="button" disabled={!selected || uploading} onClick={() => { if (selected) { setUrl(selected.url); onChange?.(selected.url); setOpen(false); } }}><Check size={16} />Use this image</Button></footer>
         </div>
       </dialog>, document.body
     )}

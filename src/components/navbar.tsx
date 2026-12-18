@@ -1,159 +1,52 @@
 "use client";
-
 import Link from "next/link";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
-import { Menu, X, Gift, Sparkles, LayoutDashboard, ShieldCheck, Briefcase, Settings, LogOut } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Gift, Menu, X, CalendarDays, Share2 } from "lucide-react";
 
 export function Navbar() {
   const { data: session } = useSession();
-  const [mobileOpen, setMobileOpen] = useState(false);
-
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const onHome = pathname === "/";
+  const guestMatch = pathname.match(/^\/(wedding|engagement|birthday|anniversary|baby-shower|housewarming|corporate|custom)\/[^/]+/);
+  const guestPath = guestMatch?.[0];
   const role = session?.user?.role;
-
-  return (
-    <header className="sticky top-0 z-40 border-b border-ivory-300/80 bg-ivory-50/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-burgundy-600 text-gold-400 shadow-soft">
-            <Gift className="h-5 w-5" />
-          </div>
-          <div>
-            <span className="font-serif text-lg font-bold tracking-tight text-burgundy-800">
-              GiftSetu <span className="text-gold-600">AI</span>
-            </span>
-          </div>
-        </Link>
-
-        {/* Desktop Nav */}
-        <nav className="hidden items-center gap-6 text-sm font-medium text-burgundy-700 md:flex">
-          <Link href="/wedding/aman-priya" className="hover:text-burgundy-900 transition-colors">
-            Live Demo Wishlist
-          </Link>
-          <Link href="/pricing" className="hover:text-burgundy-900 transition-colors">
-            Pricing
-          </Link>
-          {session && (
-            <>
-              <Link href="/dashboard" className="flex items-center gap-1.5 hover:text-burgundy-900">
-                <LayoutDashboard className="h-4 w-4" /> Dashboard
-              </Link>
-              {(role === "PLANNER" || role === "SUPER_ADMIN") && (
-                <Link href="/planner" className="flex items-center gap-1.5 hover:text-burgundy-900">
-                  <Briefcase className="h-4 w-4" /> Planner
-                </Link>
-              )}
-              {role === "SUPER_ADMIN" && (
-                <Link href="/admin" className="flex items-center gap-1.5 hover:text-burgundy-900">
-                  <ShieldCheck className="h-4 w-4" /> Admin
-                </Link>
-              )}
-            </>
-          )}
-        </nav>
-
-        <div className="hidden items-center gap-3 md:flex">
-          {session ? (
-            <>
-              <Link href="/events/new">
-                <Button size="sm" variant="outline">
-                  <Sparkles className="h-4 w-4 text-gold-600" />
-                  New Event
-                </Button>
-              </Link>
-              <Link href="/settings">
-                <Button size="icon" variant="ghost" aria-label="Account Settings">
-                  <Settings className="h-4 w-4" />
-                </Button>
-              </Link>
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => signOut({ callbackUrl: "/" })}
-              >
-                <LogOut className="h-4 w-4" />
-                Sign Out
-              </Button>
-            </>
-          ) : (
-            <>
-              <Link href="/login">
-                <Button size="sm" variant="ghost">
-                  Sign In
-                </Button>
-              </Link>
-              <Link href="/register">
-                <Button size="sm">Create Wishlist</Button>
-              </Link>
-            </>
-          )}
-        </div>
-
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          className="inline-flex items-center justify-center rounded-xl p-2 text-burgundy-700 hover:bg-ivory-200 md:hidden"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle Menu"
-        >
-          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+  const links = onHome ? [
+    { href: "#how-it-works", label: "How it Works" },
+    { href: "#stories", label: "Stories" },
+    { href: "#faq", label: "FAQ" }
+  ] : [
+    { href: "/", label: "Home" },
+    { href: "/wedding/aman-priya", label: "Sample wishlist" },
+    { href: "/pricing", label: "Pricing" }
+  ];
+  return <header className="sticky top-0 z-40 border-b border-ivory-300/80 bg-ivory-100/95 backdrop-blur-xl">
+    <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <Link href="/" className="flex shrink-0 items-center gap-2.5" onClick={() => setOpen(false)}>
+        <span className={guestPath ? "flex h-9 w-9 items-center justify-center text-gold-600" : "flex h-9 w-9 items-center justify-center rounded-full bg-burgundy-600 text-white shadow-soft"}><Gift size={guestPath ? 27 : 18} strokeWidth={1.8} /></span>
+        <span className="font-serif text-xl font-semibold tracking-tight text-burgundy-800">BookMy<span className={guestPath ? "text-gold-600" : ""}>Tohfa</span></span>
+      </Link>
+      <nav className="hidden items-center gap-7 text-sm font-medium text-muted-foreground md:flex" aria-label="Main navigation">
+        {links.map(link => <Link key={link.href} href={link.href} className="hover:text-burgundy-600">{link.label}</Link>)}
+        {session && <Link href="/dashboard" className="hover:text-burgundy-600">Dashboard</Link>}
+        {session && (role === "PLANNER" || role === "SUPER_ADMIN") && <Link href="/planner" className="hover:text-burgundy-600">Planner</Link>}
+        {role === "SUPER_ADMIN" && <Link href="/admin" className="hover:text-burgundy-600">Admin</Link>}
+      </nav>
+      <div className="hidden items-center gap-3 md:flex">
+        {session ? <><Link href="/settings" className="px-3 py-2 text-sm font-semibold hover:text-burgundy-600">Account</Link><button onClick={() => signOut({ callbackUrl: "/" })} className="px-3 py-2 text-sm font-semibold hover:text-burgundy-600">Sign out</button></> : <Link href="/login" className="px-3 py-2 text-sm font-semibold hover:text-burgundy-600">Log in</Link>}
+        <Link href={session ? "/events/new" : "/register"} className="rounded-full bg-burgundy-600 px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:bg-burgundy-700">Create Wishlist</Link>
       </div>
-
-      {mobileOpen && (
-        <div className="border-t border-ivory-300 bg-ivory-50 px-4 py-4 md:hidden">
-          <div className="flex flex-col gap-3 text-sm font-medium text-burgundy-800">
-            <Link href="/wedding/aman-priya" onClick={() => setMobileOpen(false)}>
-              Live Demo Wishlist
-            </Link>
-            <Link href="/pricing" onClick={() => setMobileOpen(false)}>
-              Pricing
-            </Link>
-            {session ? (
-              <>
-                <Link href="/dashboard" onClick={() => setMobileOpen(false)}>
-                  Couple Dashboard
-                </Link>
-                <Link href="/events/new" onClick={() => setMobileOpen(false)}>
-                  Create New Event
-                </Link>
-                {(role === "PLANNER" || role === "SUPER_ADMIN") && (
-                  <Link href="/planner" onClick={() => setMobileOpen(false)}>
-                    Wedding Planner Hub
-                  </Link>
-                )}
-                {role === "SUPER_ADMIN" && (
-                  <Link href="/admin" onClick={() => setMobileOpen(false)}>
-                    Super Admin
-                  </Link>
-                )}
-                <Link href="/settings" onClick={() => setMobileOpen(false)}>
-                  Account Settings
-                </Link>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => signOut({ callbackUrl: "/" })}
-                >
-                  Sign Out
-                </Button>
-              </>
-            ) : (
-              <div className="flex gap-2 pt-2">
-                <Link href="/login" className="flex-1" onClick={() => setMobileOpen(false)}>
-                  <Button variant="outline" className="w-full">
-                    Sign In
-                  </Button>
-                </Link>
-                <Link href="/register" className="flex-1" onClick={() => setMobileOpen(false)}>
-                  <Button className="w-full">Get Started</Button>
-                </Link>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-    </header>
-  );
+      {guestPath && <div className="ml-auto flex items-center gap-2 md:hidden"><button type="button" aria-label="Share wishlist" className="flex h-9 w-9 items-center justify-center rounded-full border border-gold-300 bg-white" onClick={async () => { try { if (navigator.share) await navigator.share({ url: window.location.href }); else await navigator.clipboard.writeText(window.location.href); } catch {} }}><Share2 size={16}/></button><Link href={`${guestPath}/rsvp`} className="inline-flex h-9 items-center gap-1 rounded-full bg-burgundy-600 px-3 text-xs font-semibold text-white"><CalendarDays size={14}/> RSVP</Link></div>}
+      <button type="button" className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory-300 bg-white md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
+    </div>
+    {open && <nav className="space-y-1 border-t border-ivory-300 bg-white px-4 py-3 text-sm md:hidden" aria-label="Mobile navigation">
+      {links.map(link => <Link key={link.href} href={link.href} className="block rounded-xl px-3 py-2.5" onClick={() => setOpen(false)}>{link.label}</Link>)}
+      {session && <Link href="/dashboard" className="block rounded-xl px-3 py-2.5" onClick={() => setOpen(false)}>Dashboard</Link>}
+      {role === "SUPER_ADMIN" && <Link href="/admin" className="block rounded-xl px-3 py-2.5" onClick={() => setOpen(false)}>Admin</Link>}
+      {session ? <button className="block w-full rounded-xl px-3 py-2.5 text-left" onClick={() => signOut({ callbackUrl: "/" })}>Sign out</button> : <Link href="/login" className="block rounded-xl px-3 py-2.5" onClick={() => setOpen(false)}>Log in</Link>}
+      <Link href={session ? "/events/new" : "/register"} className="mt-2 block rounded-full bg-burgundy-600 px-5 py-3 text-center font-semibold text-white" onClick={() => setOpen(false)}>Create Wishlist</Link>
+    </nav>}
+  </header>;
 }

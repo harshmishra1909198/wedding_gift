@@ -20,5 +20,5 @@ export default function PaymentResultPage() {
     };
     void check();
   }, []);
-  return <main className="mx-auto max-w-xl px-5 py-24 text-center"><h1 className="font-serif text-3xl">Contribution status</h1><p className="my-6">{status}</p><Link href="/" className="action-link">Back to GiftSetu</Link></main>;
+  return <main className="mx-auto max-w-xl px-5 py-24 text-center"><h1 className="font-serif text-3xl">Contribution status</h1><p className="my-6">{status}</p><Link href="/" className="action-link">Back to BookMyTohfa</Link></main>;
 }

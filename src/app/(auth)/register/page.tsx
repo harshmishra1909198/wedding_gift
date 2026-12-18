@@ -64,7 +64,7 @@ export default function RegisterPage() {
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-burgundy-600 text-gold-400">
             <Sparkles className="h-6 w-6" />
           </div>
-          <CardTitle className="text-2xl">Create Your GiftSetu Account</CardTitle>
+          <CardTitle className="text-2xl">Create Your BookMyTohfa Account</CardTitle>
           <CardDescription>
             Start with our Free Plan—create your smart wishlist & QR link in minutes.
           </CardDescription>

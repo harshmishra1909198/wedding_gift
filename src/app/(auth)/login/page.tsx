@@ -49,7 +49,7 @@ export default function LoginPage() {
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-burgundy-600 text-gold-400">
             <Gift className="h-6 w-6" />
           </div>
-          <CardTitle className="text-2xl">Welcome back to GiftSetu AI</CardTitle>
+          <CardTitle className="text-2xl">Welcome back to BookMyTohfa</CardTitle>
           <CardDescription>
             Sign in to manage your wedding wishlist, invitations, and thank-you notes.
           </CardDescription>
@@ -103,7 +103,7 @@ export default function LoginPage() {
           )}
 
           <p className="mt-5 text-center text-xs text-muted-foreground">
-            New to GiftSetu AI?{" "}
+            New to BookMyTohfa?{" "}
             <Link href="/register" className="font-semibold text-burgundy-600 hover:underline">
               Create your free account
             </Link>

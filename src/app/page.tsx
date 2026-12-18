@@ -1,231 +1,57 @@
 import Link from "next/link";
-import {
-  Sparkles,
-  Gift,
-  ShieldCheck,
-  QrCode,
-  Users,
-  HeartHandshake,
-  MessageCircle,
-  ArrowRight,
-  CheckCircle2
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { ArrowRight, Check, Gift, Heart, MessageCircle, QrCode, ShieldCheck, Sparkles, Users } from "lucide-react";
+
+const weddingImage = "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85";
+const steps = [
+  { icon: Gift, title: "Create your page", body: "Add your event details, cover photo and a personal welcome note." },
+  { icon: Heart, title: "Add gifts", body: "Build a wishlist with gifts that guests can reserve before buying." },
+  { icon: MessageCircle, title: "Share on WhatsApp", body: "Send your page link or QR code to family and friends." }
+];
+const examples = [
+  { icon: ShieldCheck, tag: "Wedding", title: "Give guests a thoughtful choice", body: "A shared wishlist helps guests see what is still available and avoid duplicate gifts." },
+  { icon: QrCode, tag: "Housewarming", title: "Share one beautiful page", body: "Put the link on your invitation or send it through WhatsApp so everyone knows where to go." },
+  { icon: Users, tag: "Celebrations", title: "Keep replies together", body: "Collect RSVPs and warm wishes alongside the gifts on your celebration page." }
+];
+const faqs = [
+  { q: "Do guests need an account?", a: "No. Guests can open your page and reserve a gift without signing in." },
+  { q: "Can I add gifts after publishing?", a: "Yes. You can update your wishlist from your event dashboard." },
+  { q: "How do UPI payments work?", a: "Event owners can add their UPI ID. Guests can pay directly and submit a reference, which the owner checks in their bank app before confirming." },
+  { q: "Can I keep my page private?", a: "Yes. Choose a private event and share its access code with your guests." },
+  { q: "Can I choose who sees reservation names?", a: "Reservation details are kept with the event. Guests can also reserve anonymously." },
+  { q: "Which occasions can I create a page for?", a: "You can create pages for weddings, birthdays, engagements, housewarmings and more." }
+];
 
 export default function HomePage() {
-  return (
-    <div className="indian-pattern-bg">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-ivory-300/80 py-16 sm:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div className="space-y-6">
-            <Badge variant="gold" className="px-3 py-1 text-xs">
-              <Sparkles className="mr-1.5 h-3.5 w-3.5" />
-              Built for Modern Indian Weddings & Celebrations
-            </Badge>
-            <h1 className="font-serif text-4xl font-bold tracking-tight text-burgundy-800 sm:text-5xl lg:text-6xl">
-              Meaningful Gifts.{" "}
-              <span className="text-burgundy-600">Zero Duplicates.</span>
-            </h1>
-            <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Create an elegant wedding or celebration wishlist in minutes. Share via WhatsApp & QR
-              code so guests can reserve gifts, shop from Amazon, Flipkart, or IKEA, and choose meaningful home essentials—without awkwardness.
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link href="/register">
-                <Button size="lg">
-                  Create Your Free Wishlist
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-              <Link href="/wedding/aman-priya">
-                <Button size="lg" variant="outline">
-                  Explore Live Demo (Aman & Priya)
-                </Button>
-              </Link>
-            </div>
-            <div className="flex flex-wrap items-center gap-5 pt-2 text-xs text-muted-foreground">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                No guest login required
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                Hindi & English AI Assistant
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                Digital Invitation + RSVP
-              </span>
-            </div>
-          </div>
-
-          {/* Preview Card */}
-          <div className="relative">
-            <Card className="overflow-hidden border-gold-400/40 bg-ivory-50 shadow-card">
-              <div className="border-b border-ivory-200 bg-gradient-to-br from-burgundy-600 to-burgundy-800 px-6 py-5 text-ivory-50">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-xs uppercase tracking-widest text-gold-200">
-                      Sample Registry URL
-                    </p>
-                    <p className="font-serif text-lg font-semibold">
-                      giftsetu.com/wedding/aman-priya
-                    </p>
-                  </div>
-                  <Badge variant="gold">Live Demo</Badge>
-                </div>
+  return <main id="top" className="overflow-x-hidden bg-ivory-100 text-burgundy-800">
+    <section className="relative overflow-hidden px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-16 lg:pb-28 lg:pt-20">
+      <div className="pointer-events-none absolute -right-28 -top-28 h-[480px] w-[480px] rounded-full bg-gold-100/70 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-44 -left-32 h-[380px] w-[380px] rounded-full bg-burgundy-100/70 blur-3xl" />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="text-center lg:col-span-7 lg:text-left">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold-200 bg-white px-3.5 py-1.5 text-xs font-semibold shadow-soft"><Sparkles size={14} className="text-gold-600"/>Made for meaningful celebrations</div>
+          <h1 className="font-serif text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[56px]">Your Wishes.<br/><span className="text-burgundy-600">Your Moments.</span> Your Way.</h1>
+          <p className="mx-auto mb-8 mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0">Create a beautiful wishlist for weddings, birthdays, housewarmings and every milestone. Share one page and let guests reserve gifts with ease.</p>
+          <div className="mb-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row lg:justify-start"><Link href="/events/new" className="w-full rounded-full bg-burgundy-600 px-7 py-3.5 text-center text-sm font-semibold text-white shadow-soft transition hover:bg-burgundy-700 sm:w-auto">Create Your Wishlist — Free</Link><Link href="/wedding/aman-priya" className="w-full rounded-full border border-ivory-300 bg-white px-7 py-3.5 text-center text-sm font-semibold transition hover:border-burgundy-600 hover:text-burgundy-600 sm:w-auto">View Sample Wishlist</Link></div>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground lg:justify-start"><span className="inline-flex items-center gap-1.5"><Check size={16} className="text-burgundy-600"/>No guest login</span><span className="inline-flex items-center gap-1.5"><Check size={16} className="text-burgundy-600"/>WhatsApp sharing</span><span className="inline-flex items-center gap-1.5"><Check size={16} className="text-burgundy-600"/>Private page option</span></div>
+        </div>
+        <div className="flex justify-center lg:col-span-5">
+          <div className="relative w-full max-w-[300px] sm:max-w-[320px]">
+            <div className="absolute -right-3 -top-4 z-20 flex items-center gap-2 rounded-2xl border border-gold-200 bg-white px-3.5 py-2 text-[11px] font-bold shadow-card sm:-right-8"><span className="h-2 w-2 rounded-full bg-emerald-500"/>Live page preview</div>
+            <div className="overflow-hidden rounded-[36px] border border-ivory-300 bg-ivory-100 shadow-[0_32px_64px_-16px_rgba(26,36,36,.24),0_0_0_9px_#1c2020,0_0_0_11px_#363c3c]">
+              <div className="flex items-center justify-between px-6 pb-2 pt-3 text-[10px] font-semibold"><span>9:41</span><span className="h-4 w-16 rounded-full bg-[#1c2020]"/><span className="font-bold text-burgundy-600">5G</span></div>
+              <div className="space-y-3 px-3.5 pb-5">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-burgundy-100 shadow-soft"><img src={weddingImage} alt="Wedding page preview" className="h-full w-full object-cover"/><div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"/><div className="absolute bottom-2.5 left-3 right-3 text-white"><p className="text-[9px] uppercase tracking-widest text-gold-200">A celebration of love</p><p className="font-serif text-base font-semibold">Aman & Priya&apos;s Wedding Wishlist</p></div></div>
+                <div className="rounded-2xl border border-ivory-300 bg-white p-3.5 shadow-soft"><div className="mb-2.5 flex items-center gap-2.5"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-burgundy-100 text-burgundy-600"><Gift size={22}/></span><div><p className="text-[9px] font-bold uppercase tracking-wider text-gold-600">Wishlist</p><p className="font-serif text-sm font-semibold">Thoughtful gift ideas</p></div></div><div className="mb-1.5 flex items-baseline justify-between"><p className="text-sm font-bold text-burgundy-600">Gift reservations</p><span className="rounded-full bg-burgundy-100 px-2 py-0.5 text-[10px] font-bold text-burgundy-600">Preview</span></div><div className="mb-3 h-2.5 overflow-hidden rounded-full bg-ivory-200"><div className="h-full w-2/3 rounded-full bg-burgundy-600"/></div><div className="flex items-center justify-between text-[10px] text-muted-foreground"><span>Reserve before buying</span><span>Share with loved ones</span></div><Link href="/wedding/aman-priya" className="mt-3 block rounded-full bg-burgundy-600 py-2 text-center text-[11px] font-semibold text-white">Explore the sample page</Link></div>
+                <div className="flex items-center justify-between gap-2 rounded-2xl border border-ivory-300 bg-white p-2.5"><span className="flex items-center gap-2.5"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-ivory-100 text-lg">☕</span><span><span className="block text-xs font-semibold">Coffee Machine</span><span className="block text-[10px] text-muted-foreground">Example gift</span></span></span><span className="rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-semibold text-emerald-700">Reserved</span></div>
               </div>
-              <CardContent className="space-y-4 p-6">
-                <div className="flex items-center justify-between rounded-xl border border-ivory-300 bg-white p-3.5">
-                  <div>
-                    <p className="text-sm font-semibold text-burgundy-800">
-                      Philips Digital Air Fryer (4.1L)
-                    </p>
-                    <p className="text-xs text-muted-foreground">Amazon India • ₹4,899</p>
-                  </div>
-                  <Badge variant="success">Available</Badge>
-                </div>
-
-                <div className="flex items-center justify-between rounded-xl border border-ivory-300 bg-white p-3.5">
-                  <div>
-                    <p className="text-sm font-semibold text-burgundy-800">
-                      Bosch TrueMixx Mixer Grinder
-                    </p>
-                    <p className="text-xs text-muted-foreground">Reserved by Rohan Malhotra</p>
-                  </div>
-                  <Badge variant="warning">Reserved</Badge>
-                </div>
-
-                <div className="rounded-xl border border-gold-400/50 bg-gold-100/50 p-4">
-                  <div className="flex items-center justify-between">
-                    <p className="text-sm font-semibold text-burgundy-800">
-                      Samsung 324L Refrigerator (Group Gift)
-                    </p>
-                    <Badge variant="gold">50% Funded</Badge>
-                  </div>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    ₹15,000 collected of ₹30,000 • 2 contributors
-                  </p>
-                  <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-ivory-300">
-                    <div className="h-full w-1/2 rounded-full bg-burgundy-600" />
-                  </div>
-                </div>
-
-                <div className="flex gap-2 pt-1">
-                  <Link href="/wedding/aman-priya" className="flex-1">
-                    <Button variant="default" className="w-full">
-                      Open Guest Registry
-                    </Button>
-                  </Link>
-                  <Link href="/wedding/aman-priya/rsvp" className="flex-1">
-                    <Button variant="outline" className="w-full">
-                      View Digital Invite
-                    </Button>
-                  </Link>
-                </div>
-              </CardContent>
-            </Card>
+            </div>
           </div>
         </div>
-      </section>
-
-      {/* Feature Grid */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif text-3xl font-bold text-burgundy-800 sm:text-4xl">
-            Thoughtfully Designed for Hosts & Guests
-          </h2>
-          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
-            Everything needed for weddings, engagements, housewarmings, baby showers, and corporate gifting.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            {
-              icon: ShieldCheck,
-              title: "Atomic Duplicate Prevention",
-              desc: "Gift reservations use database transactions and automatic expiry to help prevent duplicate gifts."
-            },
-            {
-              icon: Sparkles,
-              title: "AI Wishlist & Bilingual Assistant",
-              desc: "AI helps couples curate home essentials without inventing fake prices, and guides guests in Hindi or English within budget."
-            },
-            {
-              icon: Users,
-              title: "Group Gifting for Big Items",
-              desc: "Coming soon: invite friends and family to contribute toward larger gifts together."
-            },
-            {
-              icon: Gift,
-              title: "Any Indian Store Supported",
-              desc: "Paste URLs from Amazon.in, Flipkart, IKEA, Myntra, or add local boutique items manually."
-            },
-            {
-              icon: MessageCircle,
-              title: "WhatsApp & QR Code Native",
-              desc: "Instant high-resolution QR codes for printed wedding cards and 1-tap WhatsApp sharing with families."
-            },
-            {
-              icon: HeartHandshake,
-              title: "Tasteful Digital Invitations & RSVP",
-              desc: "Share your ceremony schedule, Google Maps venue link, and RSVP tracker—with gifting always kept optional."
-            }
-          ].map((feat) => (
-            <Card key={feat.title} className="transition-shadow hover:shadow-card">
-              <CardContent className="space-y-3 p-6">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-100 text-burgundy-600">
-                  <feat.icon className="h-5 w-5" />
-                </div>
-                <h3 className="font-serif text-lg font-semibold text-burgundy-800">{feat.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{feat.desc}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      {/* Event Types & CTA */}
-      <section className="border-t border-ivory-300/80 bg-ivory-50 py-16">
-        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="font-serif text-2xl font-bold text-burgundy-800 sm:text-3xl">
-            One Platform for Every Milestone
-          </h2>
-          <div className="mt-6 flex flex-wrap justify-center gap-2.5">
-            {[
-              "Weddings",
-              "Engagements",
-              "Housewarmings (Griha Pravesh)",
-              "Baby Showers",
-              "Anniversaries",
-              "Birthdays",
-              "Corporate Gifting",
-              "Custom Events"
-            ].map((label) => (
-              <Badge key={label} variant="muted" className="px-3.5 py-1.5 text-xs">
-                {label}
-              </Badge>
-            ))}
-          </div>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link href="/pricing">
-              <Button size="lg" variant="outline">
-                Compare Plans (Starts Free)
-              </Button>
-            </Link>
-            <Link href="/events/new">
-              <Button size="lg">
-                <QrCode className="h-4 w-4" />
-                Launch Your Event Page
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+      </div>
+    </section>
+    <section id="how-it-works" className="border-y border-ivory-300 bg-white py-16 sm:py-24"><div className="mx-auto max-w-6xl px-4 sm:px-6"><div className="mx-auto mb-12 max-w-2xl text-center sm:mb-16"><p className="mb-2.5 text-xs font-bold uppercase tracking-widest text-gold-600">Simple &amp; effortless</p><h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">How BookMyTohfa works</h2><p className="mt-3 text-sm text-muted-foreground sm:text-base">A personal celebration page in a few easy steps.</p></div><div className="grid gap-6 md:grid-cols-3">{steps.map((step,index)=><article key={step.title} className="rounded-3xl border border-ivory-300 bg-white p-6 shadow-soft sm:p-7"><div className="mb-5 flex items-center justify-between"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-burgundy-100 text-burgundy-600"><step.icon size={22}/></span><span className="font-serif text-3xl font-semibold text-gold-400/70">0{index+1}</span></div><h3 className="font-serif text-xl font-semibold">{step.title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</p></article>)}</div></div></section>
+    <section id="stories" className="py-16 sm:py-24"><div className="mx-auto max-w-6xl px-4 sm:px-6"><div className="mx-auto mb-12 max-w-2xl text-center sm:mb-16"><p className="mb-2.5 text-xs font-bold uppercase tracking-widest text-gold-600">For every celebration</p><h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">Make gifting feel personal</h2><p className="mt-3 text-sm text-muted-foreground sm:text-base">A simple way to keep your favourite people and thoughtful gifts together.</p></div><div className="grid gap-6 md:grid-cols-3">{examples.map(example=><article key={example.tag} className="flex flex-col justify-between rounded-3xl border border-ivory-300 bg-white p-6 shadow-soft sm:p-7"><div><div className="mb-5 flex items-center justify-between"><example.icon className="text-gold-600" size={22}/><span className="rounded-full bg-gold-100 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide">{example.tag}</span></div><h3 className="font-serif text-xl font-semibold">{example.title}</h3><p className="mb-6 mt-3 text-sm leading-relaxed text-muted-foreground">{example.body}</p></div><div className="flex items-center gap-3 border-t border-ivory-300 pt-4"><span className="flex h-10 w-10 items-center justify-center rounded-full bg-burgundy-100 text-burgundy-600"><Gift size={18}/></span><span className="text-sm font-semibold">BookMyTohfa</span></div></article>)}</div></div></section>
+    <section id="faq" className="border-t border-ivory-300 bg-white py-16 sm:py-24"><div className="mx-auto max-w-3xl px-4 sm:px-6"><div className="mx-auto mb-12 max-w-2xl text-center"><p className="mb-2.5 text-xs font-bold uppercase tracking-widest text-gold-600">Good to know</p><h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">Frequently asked questions</h2><p className="mt-3 text-sm text-muted-foreground">Everything you need to get started.</p></div><div className="space-y-3">{faqs.map(item=><details key={item.q} className="faq-item group overflow-hidden rounded-2xl border border-ivory-300 bg-ivory-100"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-serif text-base font-semibold marker:hidden sm:px-6 sm:py-5 sm:text-lg">{item.q}<span className="text-burgundy-600 transition group-open:rotate-45">+</span></summary><p className="faq-answer px-5 pb-5 text-sm leading-relaxed text-muted-foreground sm:px-6">{item.a}</p></details>)}</div></div></section>
+    <section className="px-4 py-16 sm:px-6 sm:py-20"><div className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-burgundy-200 bg-burgundy-100/75 p-8 text-center sm:p-14"><p className="mb-3 text-xs font-bold uppercase tracking-widest text-burgundy-600">Start with your celebration</p><h2 className="mx-auto max-w-xl font-serif text-3xl font-semibold tracking-tight sm:text-4xl">Start your free wishlist today</h2><p className="mx-auto mb-8 mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">Give friends and family an easy way to celebrate with you through thoughtful gifts.</p><div className="flex flex-col items-center justify-center gap-3 sm:flex-row"><Link href="/events/new" className="w-full rounded-full bg-burgundy-600 px-8 py-3.5 text-center text-sm font-semibold text-white shadow-soft sm:w-auto">Create Your Wishlist — Free</Link><Link href="/wedding/aman-priya" className="w-full rounded-full border border-ivory-300 bg-white px-7 py-3.5 text-center text-sm font-semibold sm:w-auto">See Live Example <ArrowRight size={14} className="ml-1 inline"/></Link></div></div></section>
+  </main>;
 }

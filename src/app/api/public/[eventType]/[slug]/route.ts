@@ -19,6 +19,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ eve
       upiId: true,
       invitation: true,
       wishlists: { where: { isDefault: true }, select: { items: { include: { category: true }, orderBy: { displayOrder: "asc" } } } },
+      rsvps: { select: { guestCount: true, attendanceStatus: true } },
       guestWishes: { where: { isHiddenByCouple: false }, select: { id: true, authorName: true, message: true, isAnonymous: true, thankYouMessage: true }, orderBy: { createdAt: "desc" }, take: 50 }
     } });
     return NextResponse.json({ event: { ...event, upiId: undefined, upiEnabled: Boolean(event.upiId), cashfreeEnabled: cashfreeEnabled(), invitation: event.invitation?.isPublished ? event.invitation : null, guestWishes: event.guestWishes.map(w => ({ ...w, authorName: w.isAnonymous ? "A loving guest" : w.authorName })) }, groupGiftingEnabled: getFeatureFlags().groupGifting }, { headers: { "Cache-Control": "private, no-store" } });

@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState, type ReactNode, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
-export const inputClass = "w-full rounded-xl border border-ivory-300 bg-white px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-burgundy-300";
+export const inputClass = "w-full rounded-xl border border-ivory-300 bg-white px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-burgundy-200";
 export async function api<T = Record<string, unknown>>(url: string, method = "GET", body?: unknown): Promise<T> {
   const response = await fetch(url, { method, headers: { "Content-Type": "application/json" }, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) });
   const result = await response.json().catch(() => ({ error: "The service is unavailable. Please try again." }));
