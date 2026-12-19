@@ -8,7 +8,7 @@ export async function GET(request: Request) {
   const query = new URL(request.url).searchParams.get("q")?.trim() || "";
   if (query.length < 2 || query.length > 160) return NextResponse.json({ error: "Enter a product name between 2 and 160 characters." }, { status: 400 });
   const key = process.env.SERPAPI_API_KEY?.trim();
-  if (!key) return NextResponse.json({ error: "Online image search is not connected yet. Choose a library image or upload a photo for now.", code: "SEARCH_NOT_CONFIGURED" }, { status: 503 });
+  if (!key) return NextResponse.json({ error: "Online image search is not connected yet. Upload a photo from your device for now.", code: "SEARCH_NOT_CONFIGURED" }, { status: 503 });
   if (!checkRateLimit(`image-search:${auth.session.user.id}`, 10, 60_000).allowed) return NextResponse.json({ error: "Too many searches. Please try again in a minute." }, { status: 429 });
   try {
     const params = new URLSearchParams({ engine: "google_images", q: query, api_key: key, safe: "active", gl: "in", hl: "en" });

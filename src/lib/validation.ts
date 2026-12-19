@@ -11,7 +11,7 @@ import {
 } from "@prisma/client";
 
 const webUrl = z.string().trim().url().refine(value => /^https?:\/\//i.test(value), "Use an http or https URL");
-const imageUrl = z.union([webUrl, z.string().refine(value => PRODUCT_IMAGES.some(image => image.url === value), "Choose a valid library image"), z.string().regex(/^\/api\/images\/[a-f0-9-]{36}\.webp$/)]);
+const imageUrl = z.union([webUrl, z.string().refine(value => PRODUCT_IMAGES.some(image => image.url === value), "Choose a valid image"), z.string().regex(/^\/api\/images\/[a-f0-9-]{36}\.webp$/)]);
 const validDate = z.string().min(1, "Date is required").refine(value => Number.isFinite(Date.parse(value)), "Enter a valid date");
 
 export const registerSchema = z.object({

@@ -9,6 +9,7 @@
   --accent: 38 45% 61%; --accent-foreground: 180 16% 12%; --destructive: 0 72% 48%;
   --destructive-foreground: 0 0% 98%; --border: 37 19% 89%; --input: 37 19% 89%; --ring: 180 72% 21%;
   --font-serif: Georgia, "Times New Roman", serif;
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans: "Avenir Next", "Segoe UI", system-ui, sans-serif;
 }
 
@@ -19,16 +20,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, .font-serif {
-  font-family: var(--font-serif);
+h1, h2, h3, h4, h5, h6,
+h1.font-serif, h2.font-serif, h3.font-serif, h4.font-serif, h5.font-serif, h6.font-serif {
+  font-family: var(--font-heading);
 }
 
 /* Minimal Indian Jaali / Paisley subtle backdrop */
 .indian-pattern-bg {
   background-color: #FAF8F5;
-  background-image: radial-gradient(ellipse at 0% 0%, rgba(212, 62, 126, 0.12), transparent 55%),
-    radial-gradient(ellipse at 100% 20%, rgba(247, 187, 211, 0.28), transparent 50%),
-    radial-gradient(rgba(184, 39, 103, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(ellipse at 0% 0%, rgba(15, 92, 92, 0.10), transparent 55%),
+    radial-gradient(ellipse at 100% 20%, rgba(201, 225, 222, 0.32), transparent 50%),
+    radial-gradient(rgba(15, 92, 92, 0.10) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 28px 28px;
 }
 
@@ -40,7 +42,7 @@ h1, h2, h3, .font-serif {
 .action-link:hover { background: #0B4646; }
 :focus-visible { outline: 2px solid #0F5C5C; outline-offset: 4px; }
 
-::selection { background: #F7BBD3; color: #1A2424; }
+::selection { background: #C9E1DE; color: #1A2424; }
 details.faq-item:not([open]) > .faq-answer {
   display: none;
 }
