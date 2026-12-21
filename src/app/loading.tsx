@@ -1,1 +1,3 @@
-export default function Loading() { return <p role="status" className="p-20 text-center text-sm">Loading BookMyTohfa…</p>; }
+import { SkeletonLoading } from "@/components/skeleton-loading";
+
+export default function Loading() { return <div className="px-4 sm:px-6"><SkeletonLoading /></div>; }

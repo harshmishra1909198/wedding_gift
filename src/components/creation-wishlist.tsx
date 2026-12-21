@@ -42,7 +42,7 @@ export function CreationWishlist() {
         <Button type="button" variant="outline" disabled={!data?.categories.length || gifts.length >= 500} onClick={() => setGifts(current => [...current, crypto.randomUUID()])}><Plus size={16} />Add another gift</Button>
         <span className="text-xs text-muted-foreground">{gifts.length} gift{gifts.length === 1 ? "" : "s"} · Free plan includes up to 20</span>
       </div>
-      {!data && !error && <p role="status" className="text-xs text-muted-foreground">Loading gift categories…</p>}
+      {!data && !error && <div role="status" aria-label="Loading gift categories" className="space-y-2 animate-pulse"><span className="sr-only">Loading gift categories…</span><div className="h-3 w-32 rounded-full bg-ivory-300"/><div className="h-11 w-full rounded-xl bg-ivory-200"/></div>}
     </section>
   );
 }

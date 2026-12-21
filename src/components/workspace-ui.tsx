@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState, type ReactNode, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { SkeletonLoading } from "@/components/skeleton-loading";
 export const inputClass = "min-w-0 w-full rounded-xl border border-ivory-300 bg-white px-4 py-3 text-base outline-none focus:ring-2 focus:ring-burgundy-200 sm:text-sm";
 export async function api<T = Record<string, unknown>>(url: string, method = "GET", body?: unknown): Promise<T> {
   const response = await fetch(url, { method, headers: { "Content-Type": "application/json" }, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) });
@@ -21,7 +22,7 @@ export function PageHeading({ eyebrow = "YOUR CELEBRATIONS", title, description,
 export function Panel({ title, children }: { title?: string; children: ReactNode }) { return <section className="min-w-0 rounded-2xl border border-ivory-300 bg-white p-4 shadow-soft sm:p-7">{title && <h2 className="mb-5 break-words font-serif text-xl">{title}</h2>}{children}</section>; }
 export function Field({ label, children }: { label: string; children: ReactNode }) { return <label className="block space-y-2 text-sm font-medium"><span>{label}</span>{children}</label>; }
 export function Notice({ children, error = false }: { children: ReactNode; error?: boolean }) { return children ? <p role={error ? "alert" : "status"} className={`my-4 rounded-xl border px-4 py-3 text-sm ${error ? "border-red-200 bg-red-50 text-red-800" : "border-emerald-200 bg-emerald-50 text-emerald-900"}`}>{children}</p> : null; }
-export function Loading() { return <p role="status" className="py-12 text-center text-sm text-muted-foreground">Loading your celebration…</p>; }
+export function Loading() { return <SkeletonLoading />; }
 export function ActionForm({ onSubmit, children, label = "Save changes" }: { onSubmit: (data: FormData) => Promise<string | void>; children: ReactNode; label?: string }) {
   const [busy, setBusy] = useState(false); const [error, setError] = useState(""); const [message, setMessage] = useState("");
   async function submit(e: FormEvent<HTMLFormElement>) { e.preventDefault(); const form = e.currentTarget; if (form.querySelector('[data-uploading="true"]')) { setError("Please wait for your photo upload to finish."); return; } setBusy(true); setError(""); setMessage(""); try { const result = await onSubmit(new FormData(form)); setMessage(result || "Saved successfully."); } catch (e) { setError((e as Error).message); } finally { setBusy(false); } }
