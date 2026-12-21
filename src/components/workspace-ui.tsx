@@ -20,7 +20,7 @@ export function PageHeading({ eyebrow = "YOUR CELEBRATIONS", title, description,
   return <header className="mb-8 flex flex-wrap items-end justify-between gap-5"><div className="min-w-0"><p className="mb-3 text-xs font-semibold uppercase tracking-[.22em] text-burgundy-500">{eyebrow}</p><h1 className="break-words font-serif text-3xl sm:text-4xl">{title}</h1>{description && <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">{description}</p>}</div>{children}</header>;
 }
 export function Panel({ title, children }: { title?: string; children: ReactNode }) { return <section className="min-w-0 rounded-2xl border border-ivory-300 bg-white p-4 shadow-soft sm:p-7">{title && <h2 className="mb-5 break-words font-serif text-xl">{title}</h2>}{children}</section>; }
-export function Field({ label, children }: { label: string; children: ReactNode }) { return <label className="block space-y-2 text-sm font-medium"><span>{label}</span>{children}</label>; }
+export function Field({ label, children }: { label: string; children: ReactNode }) { return <label className="block min-w-0 space-y-2 text-sm font-medium"><span>{label}</span>{children}</label>; }
 export function Notice({ children, error = false }: { children: ReactNode; error?: boolean }) { return children ? <p role={error ? "alert" : "status"} className={`my-4 rounded-xl border px-4 py-3 text-sm ${error ? "border-red-200 bg-red-50 text-red-800" : "border-emerald-200 bg-emerald-50 text-emerald-900"}`}>{children}</p> : null; }
 export function Loading() { return <SkeletonLoading />; }
 export function ActionForm({ onSubmit, children, label = "Save changes" }: { onSubmit: (data: FormData) => Promise<string | void>; children: ReactNode; label?: string }) {
