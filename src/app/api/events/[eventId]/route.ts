@@ -34,6 +34,7 @@ export async function GET(
       },
       reservations: { orderBy: { createdAt: "desc" } },
       contributions: { orderBy: { createdAt: "desc" } },
+      directContributions: { where: { status: { not: "NONE" } }, orderBy: { createdAt: "desc" }, select: { id: true, guestName: true, amount: true, reference: true, status: true, upiId: true, item: { select: { name: true } } } },
       cashfreeContributions: { orderBy: { createdAt: "desc" }, take: 100 },
       guestWishes: { orderBy: { createdAt: "desc" } },
       rsvps: { orderBy: { createdAt: "desc" } }
@@ -46,6 +47,7 @@ export async function GET(
 
   const viewer = await prisma.user.findUnique({ where: { id: authRes.session.user.id }, select: { privacyHideGuestNames: true, privacyHideAmounts: true } });
   return NextResponse.json({ event: { ...event, accessCodeHash: undefined,
+    directContributions: event.directContributions.map(c => ({ ...c, guestName: viewer?.privacyHideGuestNames ? "Guest" : c.guestName, amount: viewer?.privacyHideAmounts ? null : c.amount })),
     guestWishes: event.guestWishes.map(w => ({ ...w, authorName: w.isAnonymous || viewer?.privacyHideGuestNames ? "Anonymous guest" : w.authorName })),
     reservations: event.reservations.map(r => ({ ...r, guestName: r.isAnonymous || viewer?.privacyHideGuestNames ? "Anonymous guest" : r.guestName, guestEmail: undefined, guestPhone: undefined })),
     rsvps: event.rsvps.map(r => ({ ...r, guestName: viewer?.privacyHideGuestNames ? "Guest" : r.guestName, guestEmail: undefined, guestPhone: undefined })),

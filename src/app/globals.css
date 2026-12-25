@@ -58,3 +58,24 @@ input[type="time"]::-webkit-date-and-time-value {
 details.faq-item:not([open]) > .faq-answer {
   display: none;
 }
+
+.gift-tools > section {
+  border-color: #e5dbca;
+  border-radius: 1.25rem;
+  background: linear-gradient(165deg, #faf8f4, white 8rem);
+  box-shadow: 0 5px 18px -10px #174d4d30;
+}
+.gift-tools > section > h2 {
+  border-bottom: 1px solid #e5dbca;
+  padding-bottom: .75rem;
+  color: #164e4e;
+}
+
+
+.reference-wishlist {
+  color: #1d272b;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+.reference-wishlist .font-serif { font-family: "Fraunces", Georgia, serif; }
+.reference-cards { gap: .75rem; }
+.reference-cards article { border-color: #e9dfcf; box-shadow: 0 3px 12px -6px #25352c22; }

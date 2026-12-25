@@ -10,7 +10,7 @@ const schema = z.object({
   eventId: z.string().min(1),
   guestName: z.string().trim().min(2).max(120),
   guestPhone: z.string().regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit mobile number."),
-  amount: z.coerce.number().min(1).max(100000).refine(value => Number.isInteger(value * 100), "Enter a valid rupee amount.")
+  amount: z.coerce.number().min(1).max(100000).refine(value => Number(value.toFixed(2)) === value, "Enter a valid rupee amount.")
 });
 
 export async function POST(request: Request) {

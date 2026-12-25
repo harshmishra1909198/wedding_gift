@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-const mocks = vi.hoisted(() => ({ requireAuth: vi.fn(), subscription: vi.fn(), countEvents: vi.fn(), countCategories: vi.fn(), findEvent: vi.fn(), transaction: vi.fn(), createEvent: vi.fn(), createMember: vi.fn(), createWishlist: vi.fn(), createAudit: vi.fn() }));
+const mocks = vi.hoisted(() => ({ requireAuth: vi.fn(), subscription: vi.fn(), countWishlists: vi.fn(), countCategories: vi.fn(), findEvent: vi.fn(), transaction: vi.fn(), createEvent: vi.fn(), createMember: vi.fn(), createWishlist: vi.fn(), createAudit: vi.fn() }));
 vi.mock("@/lib/auth", () => ({ requireAuth: mocks.requireAuth }));
-vi.mock("@/lib/prisma", () => ({ prisma: { subscription: { findFirst: mocks.subscription }, event: { count: mocks.countEvents, findUnique: mocks.findEvent }, productCategory: { count: mocks.countCategories }, $transaction: mocks.transaction } }));
+vi.mock("@/lib/prisma", () => ({ prisma: { subscription: { findFirst: mocks.subscription }, event: { count: mocks.countWishlists, findUnique: mocks.findEvent }, productCategory: { count: mocks.countCategories }, $transaction: mocks.transaction } }));
 import { POST } from "@/app/api/events/route";
 import { createEventWithWishlistSchema } from "@/lib/validation";
 const gift = { name: "Mixer grinder", categoryId: "kitchen", estimatedPrice: 2500, requiredQuantity: 1 };
@@ -11,10 +11,15 @@ describe("event creation with wishlist", () => {
  beforeEach(() => {
   vi.clearAllMocks();
   mocks.requireAuth.mockResolvedValue({ session: { user: { id: "host", role: "COUPLE" } }, error: null });
-  mocks.subscription.mockResolvedValue(null); mocks.countEvents.mockResolvedValue(0); mocks.countCategories.mockResolvedValue(1); mocks.findEvent.mockResolvedValue(null);
+  mocks.subscription.mockResolvedValue(null); mocks.countWishlists.mockResolvedValue(0); mocks.countCategories.mockResolvedValue(1); mocks.findEvent.mockResolvedValue(null);
   mocks.createEvent.mockResolvedValue({ id: "event", title: "Our wedding", eventType: "WEDDING", slug: "our-wedding" });
   mocks.createWishlist.mockResolvedValue({ id: "wishlist" });
-  mocks.transaction.mockImplementation(async fn => fn({ event: { create: mocks.createEvent }, eventMember: { create: mocks.createMember }, wishlist: { create: mocks.createWishlist }, auditLog: { create: mocks.createAudit } }));
+  mocks.transaction.mockImplementation(async fn => fn({ $queryRaw: vi.fn(), event: { count: mocks.countWishlists, create: mocks.createEvent }, eventMember: { create: mocks.createMember }, wishlist: { count: mocks.countWishlists, create: mocks.createWishlist }, auditLog: { create: mocks.createAudit } }));
+ });
+ it.each([[1, 1, 403], [3, 2, 201], [3, 3, 403], [0, 10000, 201]])("applies wishlist limit %i with %i existing wishlists", async (maxEvents, count, expected) => {
+  mocks.subscription.mockResolvedValue({ plan: { maxEvents, maxWishlistItems: 20 } });
+  mocks.countWishlists.mockResolvedValue(count);
+  expect((await POST(request(payload))).status).toBe(expected);
  });
  it("keeps event-only creation supported", () => { const { wishlistItems, ...event } = payload; expect(createEventWithWishlistSchema.parse(event).wishlistItems).toEqual([]); });
  it("rejects invalid nested gifts before writing any data", async () => { const result = await POST(request({ ...payload, wishlistItems: [{ ...gift, estimatedPrice: 0 }] })); expect(result.status).toBe(400); expect(mocks.transaction).not.toHaveBeenCalled(); });

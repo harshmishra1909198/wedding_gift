@@ -1,3 +1,4 @@
+import { activeContributionHold } from "@/lib/direct-contributions";
 import { GiftStatus, Prisma, ReservationStatus, type WishlistItem } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import crypto from "crypto";
@@ -37,7 +38,7 @@ export function computeGiftStatusAfterReservationChange(item: {
     return GiftStatus.PURCHASED;
   }
 
-  if (item.allowGroupGifting && item.targetAmount && item.targetAmount > 0) {
+  if (item.targetAmount && item.targetAmount > 0) {
     if (item.collectedAmount >= item.targetAmount) {
       return GiftStatus.FULLY_FUNDED;
     }
@@ -153,6 +154,7 @@ export async function reserveGiftItem(input: ReserveGiftInput) {
       throw new Error("This gift is no longer available for reservation");
     }
 
+    if (await tx.directContribution.count({ where: { wishlistItemId: input.wishlistItemId, ...activeContributionHold() } })) throw new Error("A guest contribution is in progress for this gift.");
     const availableQty = calculateAvailableQuantity(item);
     if (availableQty < input.quantity) {
       throw new Error(

@@ -17,6 +17,10 @@ export async function reservationPayment(code: string, action: "DETAILS" | "REPO
     if ((!reservation.event.upiId || !reservation.event.upiName) && !reservation.paymentUpiId) throw new Error("The host has not enabled UPI payments. Please contact the host if you have already paid.");
     if (action === "REPORT" && (!reference || !reservation.paymentUpiId)) throw new Error("Open payment details before submitting a transaction reference.");
     const amount = reservation.paymentAmount ?? item.estimatedPrice.mul(reservation.quantity);
+    if (action === "REPORT" && reference) {
+      await tx.$queryRaw`SELECT id FROM Event WHERE id = ${reservation.eventId} FOR UPDATE`;
+      if (await tx.directContribution.count({ where: { eventId: reservation.eventId, reference } })) throw new Error("This UTR has already been submitted.");
+    }
     const updated = await tx.giftReservation.update({ where: { id: reservation.id }, data: {
       paymentAmount: amount,
       paymentUpiId: reservation.paymentUpiId || reservation.event.upiId,

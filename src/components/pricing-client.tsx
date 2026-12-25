@@ -4,9 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { Check, Loader2 } from "lucide-react";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { formatINR } from "@/lib/utils";
 
 export interface PlanItem {
@@ -80,61 +78,21 @@ export function PricingClient({ plans }: { plans: PlanItem[] }) {
         </div>
       )}
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid items-start gap-4 md:grid-cols-3">
         {plans.map((plan) => {
-          const isPopular = plan.code === "PRO";
+          const premium = plan.code === "PREMIUM";
+          const wishlistLabel = plan.maxEvents === 0 ? "Unlimited wishlists" : plan.maxEvents === 1 ? "1 wishlist" : `${plan.maxEvents} wishlists`;
           return (
-            <Card
-              key={plan.id}
-              className={`flex flex-col justify-between ${
-                isPopular ? "border-2 border-burgundy-600 shadow-card" : ""
-              }`}
-            >
-              <div>
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardTitle>{plan.name}</CardTitle>
-                    {isPopular && <Badge variant="gold">Most Popular</Badge>}
-                  </div>
-                  <CardDescription className="min-h-[42px]">{plan.description}</CardDescription>
-                  <div className="pt-3">
-                    <span className="font-serif text-3xl font-bold text-burgundy-800">
-                      {plan.priceInr === 0 ? "Free" : formatINR(plan.priceInr)}
-                    </span>
-                    {plan.priceInr > 0 && (
-                      <span className="ml-1 text-xs text-muted-foreground">
-                        / {plan.billingInterval === "MONTHLY" ? "month" : "event"}
-                      </span>
-                    )}
-                  </div>
-                </CardHeader>
-
-                <CardContent className="space-y-2.5 text-xs">
-                  <div className="flex items-center gap-2 font-medium text-burgundy-800">
-                    <Check className="h-4 w-4 text-emerald-600" />
-                    Up to {plan.maxEvents} event(s)
-                  </div>
-                  <div className="flex items-center gap-2 font-medium text-burgundy-800">
-                    <Check className="h-4 w-4 text-emerald-600" />
-                    Up to {plan.maxWishlistItems.toLocaleString("en-IN")} wishlist products
-                  </div>
-                  {Object.entries(FEATURE_LABELS).map(([key, label]) => {
-                    const enabled = Boolean(plan.features?.[key]);
-                    if (!enabled) return null;
-                    return (
-                      <div key={key} className="flex items-center gap-2 text-burgundy-700">
-                        <Check className="h-4 w-4 text-emerald-600" />
-                        <span>{label}</span>
-                      </div>
-                    );
-                  })}
-                </CardContent>
+            <article key={plan.id} className={`rounded-3xl border p-6 shadow-soft sm:p-7 ${premium ? "border-[#0f5c5c] bg-[#0e5051] text-white" : "border-[#e8decd] bg-white text-[#1d272b]"}`}>
+              <h2 className="font-serif text-2xl font-semibold">{plan.name.replace(/ Plan$/, "")}</h2>
+              <p className="mt-5 text-5xl font-semibold tracking-tight tabular-nums">{formatINR(plan.priceInr)}</p>
+              <p className={`mt-2 text-lg font-semibold ${premium ? "text-[#d9efec]" : "text-[#0f5c5c]"}`}>{wishlistLabel}</p>
+              <div className={`my-5 border-t pt-4 text-sm ${premium ? "border-white/25" : "border-[#e8decd]"}`}>
+                Up to {plan.maxWishlistItems.toLocaleString("en-IN")} products per wishlist
               </div>
-
-              <CardFooter>
                 <Button
-                  className="w-full"
-                  variant={isPopular ? "default" : "outline"}
+                  className={premium ? "w-full bg-white text-[#0f5050] disabled:opacity-90" : "w-full"}
+                  variant={plan.priceInr === 0 ? "default" : "outline"}
                   disabled={loadingCode === plan.code || plan.priceInr > 0}
                   onClick={() => handleSelectPlan(plan.code)}
                 >
@@ -143,8 +101,13 @@ export function PricingClient({ plans }: { plans: PlanItem[] }) {
                   ) : null}
                   {plan.priceInr > 0 ? "Coming soon" : session ? `Select ${plan.name}` : "Get Started"}
                 </Button>
-              </CardFooter>
-            </Card>
+              {Object.keys(FEATURE_LABELS).some(key => plan.features?.[key]) && <details className="mt-4 text-sm">
+                <summary className="cursor-pointer font-medium">Included features</summary>
+                <ul className="mt-3 space-y-2">{Object.entries(FEATURE_LABELS).filter(([key]) => plan.features?.[key]).map(([key, label]) =>
+                  <li key={key} className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0" />{label}</li>
+                )}</ul>
+              </details>}
+            </article>
           );
         })}
       </div>

@@ -257,6 +257,7 @@ model Event {
   reservations    GiftReservation[]
   contributions   GiftContribution[]
   payments        Payment[]
+  directContributions DirectContribution[]
   cashfreeContributions CashfreeContribution[]
   subscriptions   Subscription[]
   invitation      Invitation?
@@ -364,6 +365,7 @@ model Product {
 }
 
 model WishlistItem {
+  directContributions DirectContribution[]
   id                 String             @id @default(cuid())
   wishlistId         String
   productId          String?
@@ -740,4 +742,23 @@ model PlatformSettings {
   updatedAt   DateTime @updatedAt
 
   updatedBy User? @relation("SettingsUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+}
+
+model DirectContribution {
+  id             String @id @default(uuid())
+  eventId        String
+  wishlistItemId String?
+  guestName      String @db.VarChar(120)
+  guestPhone     String @db.VarChar(10)
+  amount         Decimal @db.Decimal(12, 2)
+  upiId          String @db.VarChar(120)
+  recipient      String @db.VarChar(120)
+  reference      String? @unique @db.VarChar(12)
+  status         PaymentReviewStatus @default(NONE)
+  expiresAt      DateTime
+  createdAt      DateTime @default(now())
+  event          Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  item           WishlistItem? @relation(fields: [wishlistItemId], references: [id], onDelete: Restrict)
+  @@index([wishlistItemId, status, expiresAt])
+  @@index([eventId, status])
 }

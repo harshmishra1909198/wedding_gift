@@ -226,7 +226,7 @@ export const aiGuestAssistantSchema = z.object({
 export const adminPlanUpdateSchema = z.object({
   id: z.string().min(1),
   priceInr: z.coerce.number().min(0).max(500000),
-  maxEvents: z.coerce.number().int().min(1).max(10000),
+  maxEvents: z.coerce.number().int().min(0).max(10000),
   maxWishlistItems: z.coerce.number().int().min(1).max(50000),
   isActive: z.boolean(),
   features: z.record(z.boolean())

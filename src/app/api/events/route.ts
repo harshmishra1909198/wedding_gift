@@ -1,3 +1,4 @@
+import { canCreateWishlist } from "@/lib/wishlist-limit";
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { UserRole } from "@prisma/client";
@@ -78,27 +79,18 @@ export async function POST(request: Request) {
     const userId = authRes.session.user.id;
     const role = authRes.session.user.role;
 
-    // Enforce plan maxEvents limit (unless SUPER_ADMIN)
+    // Each new celebration creates a wishlist for its owner.
+    let wishlistLimit = 0;
     if (role !== UserRole.SUPER_ADMIN) {
       const activeSub = await prisma.subscription.findFirst({
         where: { userId, status: "ACTIVE" },
         include: { plan: true },
         orderBy: { createdAt: "desc" }
       });
-      const maxEvents = activeSub?.plan?.maxEvents ?? 1;
+      wishlistLimit = activeSub?.plan?.maxEvents ?? 1;
       const maxItems = activeSub?.plan?.maxWishlistItems ?? 20;
       if (parsed.data.wishlistItems.length > maxItems) return NextResponse.json({ error: `Your plan allows up to ${maxItems} wishlist gifts.` }, { status: 403 });
-      const existingCount = await prisma.event.count({
-        where: { OR: [{ ownerId: userId }, { plannerId: userId }] }
-      });
-      if (existingCount >= maxEvents) {
-        return NextResponse.json(
-          {
-            error: `Your current plan allows up to ${maxEvents} event(s). Upgrade your plan on the Pricing page to create more events.`
-          },
-          { status: 403 }
-        );
-      }
+
     }
 
     const categoryIds = [...new Set(parsed.data.wishlistItems.map(item => item.categoryId))];
@@ -124,6 +116,7 @@ export async function POST(request: Request) {
       : null;
 
     const event = await prisma.$transaction(async (tx) => {
+      if (!await canCreateWishlist(tx, userId, wishlistLimit)) return null;
       const created = await tx.event.create({
         data: {
           ownerId: userId,
@@ -192,6 +185,7 @@ export async function POST(request: Request) {
       return created;
     });
 
+    if (!event) return NextResponse.json({ error: `Your plan allows up to ${wishlistLimit} wishlist(s).` }, { status: 403 });
     return NextResponse.json({ event }, { status: 201 });
   } catch (error) {
     console.error("Create event error:", error);

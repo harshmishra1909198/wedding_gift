@@ -12,7 +12,8 @@ export function formatINR(amount: number | string | null | undefined): string {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
-    maximumFractionDigits: 0
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2
   }).format(num);
 }
 
@@ -114,4 +115,12 @@ export function getCountdownParts(targetDate: Date | string) {
   const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
   const minutes = Math.floor((diff / (1000 * 60)) % 60);
   return { days, hours, minutes, isPast: target <= now };
+}
+
+export function formatEventTime(value?: string | null): string {
+  if (!value) return "";
+  const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(value);
+  if (!match) return value;
+  const hour = Number(match[1]);
+  return `${hour % 12 || 12}:${match[2]} ${hour < 12 ? "AM" : "PM"}`;
 }

@@ -8,7 +8,7 @@ const FALLBACK_PLANS: PlanItem[] = [
     id: "free",
     code: "FREE",
     name: "Free Plan",
-    description: "One event, up to 20 wishlist products, shareable link & QR code.",
+    description: "One wishlist, up to 20 products per wishlist, shareable link & QR code.",
     priceInr: 0,
     billingInterval: "PER_EVENT",
     maxEvents: 1,
@@ -19,8 +19,8 @@ const FALLBACK_PLANS: PlanItem[] = [
     id: "premium",
     code: "PREMIUM",
     name: "Premium Plan",
-    description: "Unlimited wishlist products, digital invite, AI wishlist generator & analytics.",
-    priceInr: 499,
+    description: "Create up to three wishlists with digital invitations.",
+    priceInr: 199,
     billingInterval: "PER_EVENT",
     maxEvents: 3,
     maxWishlistItems: 500,
@@ -31,9 +31,9 @@ const FALLBACK_PLANS: PlanItem[] = [
     code: "PRO",
     name: "Pro Plan",
     description: "All premium features + Bilingual AI Guest Assistant, WhatsApp & Group Gifting.",
-    priceInr: 999,
+    priceInr: 499,
     billingInterval: "PER_EVENT",
-    maxEvents: 10,
+    maxEvents: 0,
     maxWishlistItems: 1000,
     features: {
       aiWishlist: true,
@@ -42,26 +42,6 @@ const FALLBACK_PLANS: PlanItem[] = [
       groupGifting: true,
       whatsappNotifications: true,
       customUrl: true,
-      analytics: true
-    }
-  },
-  {
-    id: "business",
-    code: "BUSINESS",
-    name: "Business Plan",
-    description: "Wedding planner dashboard, multi-client events & white-label branding.",
-    priceInr: 2499,
-    billingInterval: "MONTHLY",
-    maxEvents: 100,
-    maxWishlistItems: 5000,
-    features: {
-      aiWishlist: true,
-      aiGuestAssistant: true,
-      digitalInvitation: true,
-      groupGifting: true,
-      whatsappNotifications: true,
-      customUrl: true,
-      whiteLabel: true,
       analytics: true
     }
   }
@@ -92,14 +72,14 @@ export default async function PricingPage() {
   }
 
   return (
-    <div className="indian-pattern-bg py-14">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
+    <div className="bg-[#faf8f4] py-10 sm:py-16">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-8 max-w-2xl text-center">
           <h1 className="font-serif text-3xl font-bold text-burgundy-800 sm:text-4xl">
-            Transparent Plans for Every Celebration
+            Choose your wishlist plan
           </h1>
           <p className="mt-3 text-sm text-muted-foreground sm:text-base">
-            Start free with zero commissions on external store purchases. Paid plans are coming soon.
+            Start with one free wishlist. Paid plans are coming soon.
           </p>
         </div>
         <PricingClient plans={plans} />

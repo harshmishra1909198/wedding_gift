@@ -1,3 +1,4 @@
+import { activeContributionHold } from "@/lib/direct-contributions";
 import { computeGiftStatusAfterReservationChange } from "@/lib/reservations";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
@@ -39,6 +40,7 @@ export async function PATCH(
     }
 
     if (parsed.data.requiredQuantity !== undefined && ["PURCHASED", "RECEIVED", "FULLY_FUNDED"].includes(existing.status) && parsed.data.requiredQuantity !== existing.requiredQuantity) return NextResponse.json({ error: "Quantity cannot change after a gift is completed." }, { status: 409 });
+    if ((parsed.data.estimatedPrice !== undefined || parsed.data.targetAmount !== undefined) && await tx.directContribution.count({ where: { wishlistItemId: itemId, ...activeContributionHold() } })) return NextResponse.json({ error: "Gift pricing cannot change while payments are in progress." }, { status: 409 });
     if (Number(existing.collectedAmount) > 0 && (parsed.data.estimatedPrice !== undefined || parsed.data.targetAmount !== undefined || parsed.data.allowGroupGifting === false)) return NextResponse.json({ error: "Funded gift pricing cannot be edited." }, { status: 409 });
     if (parsed.data.requiredQuantity !== undefined && parsed.data.requiredQuantity < existing.reservedQuantity + existing.purchasedQuantity) return NextResponse.json({ error: "Quantity cannot be lower than reserved and purchased units." }, { status: 409 });
     if (parsed.data.status && (parsed.data.status !== "RECEIVED" || existing.purchasedQuantity < existing.requiredQuantity)) return NextResponse.json({ error: "Only fully purchased gifts can be marked received." }, { status: 409 });
@@ -100,6 +102,8 @@ export async function DELETE(
   }
 
   if (existing.reservedQuantity > 0 || existing.purchasedQuantity > 0 || Number(existing.collectedAmount) > 0 || await tx.giftContribution.count({ where: { wishlistItemId: itemId } })) return NextResponse.json({ error: "Gifts with reservations, purchases or contributions cannot be removed." }, { status: 409 });
+  if (await tx.directContribution.count({ where: { wishlistItemId: itemId, OR: [{ status: { not: "NONE" } }, { expiresAt: { gt: new Date() } }] } })) return NextResponse.json({ error: "This gift has payment activity." }, { status: 409 });
+  await tx.directContribution.deleteMany({ where: { wishlistItemId: itemId, status: "NONE" } });
   await tx.wishlistItem.delete({ where: { id: itemId } });
   return NextResponse.json({ deleted: true });
   });

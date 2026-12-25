@@ -1,3 +1,5 @@
+import { contributionCapacity } from "@/lib/direct-contributions";
+import type { WishlistItem } from "@prisma/client";
 import Razorpay from "razorpay";
 import { ContributionStatus, GiftStatus, PaymentGateway, PaymentStatus, RefundStatus, SettlementModel } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -104,6 +106,10 @@ export async function createGroupGiftOrder(params: {
       : SettlementModel.DIRECT_MERCHANT_SETTLEMENT;
 
   const result = await prisma.$transaction(async (tx) => {
+    const [lockedItem] = await tx.$queryRaw<WishlistItem[]>`SELECT * FROM WishlistItem WHERE id = ${item.id} FOR UPDATE`;
+    if (!lockedItem || (await contributionCapacity(tx, lockedItem)).lt(params.amount)) {
+      throw new Error("The available gift balance has changed. Please refresh and try again.");
+    }
     const guest = await tx.guest.create({
       data: {
         eventId: item.wishlist.eventId,

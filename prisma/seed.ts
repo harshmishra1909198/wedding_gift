@@ -204,8 +204,8 @@ async function main() {
     create: {
       code: "PREMIUM",
       name: "Premium Plan",
-      description: "Ideal for couples wanting AI wishlist curation, digital invites & unlimited gifts.",
-      priceInr: 499,
+      description: "Create up to three wishlists with digital invitations.",
+      priceInr: 199,
       billingInterval: BillingInterval.PER_EVENT,
       maxEvents: 3,
       maxWishlistItems: 500,
@@ -230,9 +230,9 @@ async function main() {
       code: "PRO",
       name: "Pro Plan",
       description: "Complete suite with Bilingual AI Guest Assistant, WhatsApp alerts & Group Gifting.",
-      priceInr: 999,
+      priceInr: 499,
       billingInterval: BillingInterval.PER_EVENT,
-      maxEvents: 10,
+      maxEvents: 0,
       maxWishlistItems: 1000,
       displayOrder: 3,
       features: {
@@ -243,31 +243,6 @@ async function main() {
         whatsappNotifications: true,
         customUrl: true,
         whiteLabel: false,
-        analytics: true
-      }
-    }
-  });
-
-  const businessPlan = await prisma.subscriptionPlan.upsert({
-    where: { code: "BUSINESS" },
-    update: {},
-    create: {
-      code: "BUSINESS",
-      name: "Business Plan",
-      description: "Built for wedding planners & agencies managing multiple client weddings with white-label branding.",
-      priceInr: 2499,
-      billingInterval: BillingInterval.MONTHLY,
-      maxEvents: 100,
-      maxWishlistItems: 5000,
-      displayOrder: 4,
-      features: {
-        aiWishlist: true,
-        aiGuestAssistant: true,
-        digitalInvitation: true,
-        groupGifting: true,
-        whatsappNotifications: true,
-        customUrl: true,
-        whiteLabel: true,
         analytics: true
       }
     }
@@ -369,7 +344,7 @@ async function main() {
     await prisma.subscription.create({
       data: {
         userId: planner.id,
-        planId: businessPlan.id,
+        planId: proPlan.id,
         status: SubscriptionStatus.ACTIVE
       }
     });
