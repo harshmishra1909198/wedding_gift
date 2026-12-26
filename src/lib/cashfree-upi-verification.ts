@@ -10,8 +10,12 @@ export async function verifyRecipient(upiId: string, actor: string) {
   const clientId = process.env.CASHFREE_SECURE_ID_CLIENT_ID?.trim();
   const secret = process.env.CASHFREE_SECURE_ID_CLIENT_SECRET?.trim();
   const environment = process.env.CASHFREE_SECURE_ID_ENVIRONMENT ?? "sandbox";
-  if (!clientId || !secret || !["sandbox", "production"].includes(environment)) {
-    throw new Error("Cashfree Secure ID verification has not been configured.");
+  if (!clientId || !secret) {
+    const missing = [!clientId && "CASHFREE_SECURE_ID_CLIENT_ID", !secret && "CASHFREE_SECURE_ID_CLIENT_SECRET"].filter(Boolean);
+    throw new Error(`Missing on the running server: ${missing.join(", ")}. Set the Secure ID credentials and restart or redeploy the app.`);
+  }
+  if (!["sandbox", "production"].includes(environment)) {
+    throw new Error("Set CASHFREE_SECURE_ID_ENVIRONMENT to sandbox or production on the running server.");
   }
   const host = environment === "production" ? "api.cashfree.com" : "sandbox.cashfree.com";
   const id = randomUUID();
