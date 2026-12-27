@@ -3,6 +3,15 @@ import { verifyRecipient } from "@/lib/cashfree-upi-verification";
 
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 describe("Cashfree UPI recipient verification", () => {
+  it("reports the provider code for a 400 without echoing the raw response", async () => {
+    vi.stubEnv("CASHFREE_SECURE_ID_ENVIRONMENT", "sandbox");
+    vi.stubEnv("CASHFREE_SECURE_ID_CLIENT_ID", "test-id");
+    vi.stubEnv("CASHFREE_SECURE_ID_CLIENT_SECRET", "test-secret");
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ code: "invalid_request", message: "private details" }, { status: 400 })));
+    await expect(verifyRecipient("success@upi", "host")).rejects.toThrow(
+      /^Cashfree verification failed \(sandbox, HTTP 400, invalid_request\)\. Verification ID: [a-f0-9-]{36}$/
+    );
+  });
   it.each(["VALID", "INVALID", "ACCOUNT_BLOCKED"])("handles a %s VPA response", async status => {
     vi.stubEnv("CASHFREE_SECURE_ID_ENVIRONMENT", "sandbox");
     vi.stubEnv("CASHFREE_SECURE_ID_CLIENT_ID", "test-id");

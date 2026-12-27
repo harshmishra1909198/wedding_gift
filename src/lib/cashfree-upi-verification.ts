@@ -30,7 +30,9 @@ export async function verifyRecipient(upiId: string, actor: string) {
     if (failure?.code === "ip_validation_failed") {
       throw new Error(`Cashfree rejected the server IP. Add its public IPv4 in Secure ID (${environment}) → Developers → Two-Factor Authentication → IP Whitelist.`);
     }
-    throw new Error(`Cashfree could not complete verification (HTTP ${response.status}). Check Secure ID credentials and product access.`);
+    const code = typeof failure?.code === "string" && /^[a-z][a-z0-9_.-]{0,79}$/i.test(failure.code)
+      ? failure.code : "no_error_code";
+    throw new Error(`Cashfree verification failed (${environment}, HTTP ${response.status}, ${code}). Verification ID: ${id}`);
   }
   const data = await response.json();
   if (data.status !== "VALID" || data.verification_id !== id || typeof data.vpa !== "string" || data.vpa.toLowerCase() !== upiId.toLowerCase() || !data.name_at_bank?.trim()) {
